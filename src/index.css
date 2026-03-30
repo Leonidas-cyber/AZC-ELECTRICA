@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 356 75% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 356 75% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 356 75% 47%;
+
+    --radius: 0.625rem;
+
+    /* Brand tokens */
+    --uam-red: 356 75% 47%;
+    --uam-red-dark: 356 80% 35%;
+    --uam-red-glow: 356 90% 60%;
+    --uam-dark: 220 15% 8%;
+    --uam-charcoal: 220 10% 16%;
+    --uam-warm-gray: 30 8% 96%;
+    --uam-cream: 40 20% 97%;
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', -apple-system, sans-serif;
+
+    --shadow-elegant: 0 8px 32px -8px hsla(0, 0%, 0%, 0.12), 0 2px 8px -2px hsla(0, 0%, 0%, 0.06);
+    --shadow-card: 0 1px 3px hsla(0, 0%, 0%, 0.04), 0 4px 16px -4px hsla(0, 0%, 0%, 0.08);
+    --shadow-card-hover: 0 8px 40px -8px hsla(356, 75%, 47%, 0.15), 0 4px 16px -4px hsla(0, 0%, 0%, 0.1);
+    --shadow-hero: 0 24px 80px -16px hsla(0, 0%, 0%, 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 92%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 356 75% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 356 75% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 356 75% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--uam-red) / 0.2);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .section-divider {
+    @apply w-12 h-1 rounded-full;
+    background: linear-gradient(90deg, hsl(var(--uam-red)), hsl(var(--uam-red-glow)));
+  }
+
+  .nav-link {
+    @apply text-xs font-semibold tracking-[0.12em] uppercase transition-all duration-200 relative;
+    color: hsla(0, 0%, 100%, 0.65);
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 rounded-full transition-all duration-300;
+    background: hsl(var(--uam-red));
+  }
+  .nav-link:hover {
+    color: hsl(0, 0%, 100%);
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  .nav-link.active {
+    color: hsl(0, 0%, 100%);
+  }
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-xl border border-border/50;
+    background: hsla(0, 0%, 100%, 0.7);
+  }
+
+  .red-gradient-btn {
+    background: linear-gradient(135deg, hsl(var(--uam-red)), hsl(var(--uam-red-dark)));
+    @apply text-primary-foreground font-semibold shadow-lg;
+    box-shadow: 0 4px 20px -4px hsl(var(--uam-red) / 0.4);
+  }
+  .red-gradient-btn:hover {
+    background: linear-gradient(135deg, hsl(var(--uam-red-glow)), hsl(var(--uam-red)));
+    box-shadow: 0 6px 28px -4px hsl(var(--uam-red) / 0.5);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
